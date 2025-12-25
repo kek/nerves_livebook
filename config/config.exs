@@ -77,12 +77,14 @@ config :livebook, Livebook.Runtime.Embedded,
 config :livebook, :shutdown_callback, {Process, :spawn, [Nerves.Runtime, :poweroff, [], []]}
 
 # Defaults for required configurations
+password = System.get_env("NERVES_LIVEBOOK_PASSWORD") || "nerves"
+
 config :livebook,
   agent_name: "default",
   allowed_uri_schemes: [],
   app_service_name: nil,
   app_service_url: nil,
-  authentication: {:password, "nerves"},
+  authentication: {:password, password},
   aws_credentials: false,
   feature_flags: [],
   force_ssl_host: nil,

@@ -32,7 +32,11 @@ defmodule NervesLivebook do
   end
 
   def ssh_check_pass(_provided_username, provided_password) do
-    correct_password = Application.get_env(:livebook, :password, "nerves")
+    correct_password =
+      case Application.get_env(:livebook, :authentication) do
+        {:password, password} -> password
+        _ -> Application.get_env(:livebook, :password, "nerves")
+      end
 
     provided_password == to_charlist(correct_password)
   end

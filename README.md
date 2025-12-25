@@ -98,6 +98,12 @@ written to the MicroSD card, initialize the MicroSD card like this instead:
 sudo NERVES_WIFI_SSID='access_point' NERVES_WIFI_PASSPHRASE='passphrase' fwup nerves_livebook_rpi0.fw
 ```
 
+You can also set the Livebook web UI password:
+
+```sh
+sudo NERVES_LIVEBOOK_PASSWORD='your_password' fwup nerves_livebook_rpi0.fw
+```
+
 You can still change the WiFi credentials at runtime using
 `VintageNetWiFi.quick_configure/2`, but this helps if you don't have an easy way of
 accessing the device to configure WiFi.
@@ -242,7 +248,7 @@ initialize a MicroSD card. Here's an example invocation of `fwup` to show what
 to do:
 
 ```sh
-sudo NERVES_WIFI_SSID='access_point' NERVES_WIFI_PASSPHRASE='passphrase' fwup nerves_livebook_rpi0.fw
+sudo NERVES_WIFI_SSID='access_point' NERVES_WIFI_PASSPHRASE='passphrase' NERVES_LIVEBOOK_PASSWORD='your_password' fwup nerves_livebook_rpi0.fw
 ```
 
 See the `config/provisioning.conf` for details. Here is a summary of the
@@ -250,6 +256,7 @@ options:
 
 Environment variable | Nerves.Runtime.KV key | Description
  ------------------- | --------------------- | -----------
+NERVES_LIVEBOOK_PASSWORD | - | Set the password for the Livebook web UI (default: "nerves")
 NERVES_SERIAL_NUMBER | nerves_serial_number  | Set the device serial number to the specified text (default is to use device-specific unique ID)
 NERVES_WIFI_FORCE    | wifi_force            | Set to `true` to always set WiFi credentials on boot even if other ones were previously set
 NERVES_WIFI_PASSPHRASE | wifi_passphrase     | A WiFi passphrase to use if WiFi hasn't been configured

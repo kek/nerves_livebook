@@ -27,9 +27,11 @@ config :livebook,
 config :livebook,
   plugs: [{NervesLivebook.RedirectNervesLocal, []}]
 
-# Modify to update the password on device
-# config :livebook,
-#   authentication: {:password, "nerves"}
+# Configure password from environment variable or use default
+password = System.get_env("NERVES_LIVEBOOK_PASSWORD") || "nerves"
+
+config :livebook,
+  authentication: {:password, password}
 
 # Set the Erlang distribution cookie
 config :livebook,
